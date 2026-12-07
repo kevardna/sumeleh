@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #F3F1EC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAE6DD;
+  --text-primary: #1E2433;
+  --text-muted: #525B6E;
+  --border-soft: #DCD6CA;
+  --accent-indigo: #2B3F78;
+  --accent-indigo-hover: #223260;
+  --lamp-hijau: #3F8F6B;
+  --lamp-kuning: #D9A31C;
+  --lamp-merah: #C4503C;
+}
+
+.dark {
+  --bg-page: #131620;
+  --bg-surface: #1B202E;
+  --bg-subtle: #242A3B;
+  --text-primary: #F1EFEA;
+  --text-muted: #A6B0C3;
+  --border-soft: #2E3548;
+  --accent-indigo: #6C83C9;
+  --accent-indigo-hover: #8398D8;
+  --lamp-hijau: #4AA87D;
+  --lamp-kuning: #E5B22E;
+  --lamp-merah: #D96550;
+}
+
+@theme inline {
+  --font-serif: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+body {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(at 15% 0%, rgba(43, 63, 120, 0.06) 0px, transparent 50%),
+    radial-gradient(at 85% 10%, rgba(63, 143, 107, 0.06) 0px, transparent 45%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(at 15% 0%, rgba(108, 131, 201, 0.1) 0px, transparent 50%),
+    radial-gradient(at 85% 10%, rgba(74, 168, 125, 0.08) 0px, transparent 45%);
+}
+
+/* Gaya kartu & kaca buram iOS */
+.ios-card {
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--border-soft) 75%, transparent);
+  background-color: var(--bg-surface);
+  box-shadow: 0 4px 24px rgba(30, 36, 51, 0.04);
+}
+
+.dark .ios-card {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+.ios-glass {
+  background-color: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-serif);
+}
+
+/* Fokus keyboard yang jelas untuk aksesibilitas */
+*:focus-visible {
+  outline: 3px solid var(--accent-indigo);
+  outline-offset: 2px;
+}
+
+/* Target sentuh minimal 44px untuk elemen interaktif */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Hormati preferensi pengurangan gerak */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes sumeleh-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-sumeleh-glow {
+  animation: sumeleh-pulse 4s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
