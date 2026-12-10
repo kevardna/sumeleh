@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SmilePlus, ListChecks, Wind, ArrowRight } from 'lucide-react';
+import { SmilePlus, ListChecks, Wind, ArrowRight, Gamepad2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { calculateSumelehScore, getThresholdMeta } from '@/lib/sumeleh-score';
 import { LampuSumeleh } from '@/components/lampu-sumeleh';
@@ -66,13 +66,22 @@ export default async function UserDashboardPage() {
           </p>
         </div>
 
-        <Link
-          href="/app/checkin"
-          className="touch-target inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-indigo)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--accent-indigo-hover)]"
-        >
-          <SmilePlus className="h-4 w-4" aria-hidden="true" />
-          <span>Cek Rasa 10 Detik</span>
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/app/main"
+            className="touch-target inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] shadow-sm transition hover:bg-[var(--bg-subtle)]"
+          >
+            <Gamepad2 className="h-4 w-4 text-[var(--accent-indigo)]" aria-hidden="true" />
+            <span>Main Tata Beban</span>
+          </Link>
+          <Link
+            href="/app/checkin"
+            className="touch-target inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-indigo)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--accent-indigo-hover)]"
+          >
+            <SmilePlus className="h-4 w-4" aria-hidden="true" />
+            <span>Cek Rasa 10 Detik</span>
+          </Link>
+        </div>
       </div>
 
       {/* Lampu Sumeleh & Rincian Faktor */}

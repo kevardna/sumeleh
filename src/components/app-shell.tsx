@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
   SmilePlus,
+  Gamepad2,
   ClipboardList,
   ListChecks,
   Wind,
@@ -22,6 +23,7 @@ import type { UserMode } from '@/types/database';
 
 const NAV_ITEMS = [
   { href: '/app', label: 'Dashboard', shortLabel: 'Beranda', icon: LayoutDashboard },
+  { href: '/app/main', label: 'Tata Beban', shortLabel: 'Main', icon: Gamepad2 },
   { href: '/app/checkin', label: 'Cek Rasa', shortLabel: 'Cek Rasa', icon: SmilePlus },
   { href: '/app/pss', label: 'PSS-10', shortLabel: 'PSS-10', icon: ClipboardList },
   { href: '/app/rencana', label: 'Rencana Pulih', shortLabel: 'Rencana', icon: ListChecks },

@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local demo screenshots
+/demo-screenshots/
+
+.vercel
+.env*

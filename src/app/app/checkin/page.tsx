@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Gamepad2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { calculateSumelehScore } from '@/lib/sumeleh-score';
 import { LampuSumeleh } from '@/components/lampu-sumeleh';
@@ -15,10 +17,19 @@ const MOODS = [
   { value: 5, emoji: '😌', label: 'Sumeleh' },
 ] as const;
 
-export default function CheckinPage() {
+function CheckinForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const fromGame = searchParams.get('from') === 'game';
+  const gameState = searchParams.get('state');
+  const paramMood = Number(searchParams.get('mood'));
+  const initialMood =
+    Number.isInteger(paramMood) && paramMood >= 1 && paramMood <= 5
+      ? paramMood
+      : 3;
+
   const [mode, setMode] = useState<UserMode>('sinau');
-  const [mood, setMood] = useState<number>(3);
+  const [mood, setMood] = useState<number>(initialMood);
   const [sleepHours, setSleepHours] = useState<number>(7);
   const [screenHours, setScreenHours] = useState<number>(3);
   const [workloadValue, setWorkloadValue] = useState<number>(2);
@@ -103,14 +114,35 @@ export default function CheckinPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-heading text-2xl font-bold sm:text-3xl">
-          Cek Rasa 10 Detik
-        </h1>
-        <p className="mt-1 text-sm text-[var(--text-muted)]">
-          Tidak ada jawaban benar atau salah—cukup jujur pada kondisimu hari ini.
-        </p>
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="font-heading text-2xl font-bold sm:text-3xl">
+            Cek Rasa 10 Detik
+          </h1>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
+            Tidak ada jawaban benar atau salah—cukup jujur pada kondisimu hari ini.
+          </p>
+        </div>
+
+        <Link
+          href="/app/main"
+          className="touch-target inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-indigo)] transition hover:bg-[var(--bg-subtle)]"
+        >
+          <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+          <span>Main Tata Beban 30d</span>
+        </Link>
       </div>
+
+      {fromGame && (
+        <div
+          role="status"
+          className="rounded-2xl border border-[var(--accent-indigo)]/30 bg-[var(--accent-indigo)]/10 p-4 text-sm"
+        >
+          <strong>Terisi otomatis dari Tata Beban</strong>
+          {gameState ? ` (${gameState})` : ''}: estimasi suasana hati sudah
+          disesuaikan, kamu bebas mengubahnya sebelum menyimpan.
+        </div>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-5">
         <form
@@ -265,5 +297,13 @@ export default function CheckinPage() {
         </aside>
       </div>
     </div>
+  );
+}
+
+export default function CheckinPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-[var(--text-muted)]">Memuat Cek Rasa...</p>}>
+      <CheckinForm />
+    </Suspense>
   );
 }
