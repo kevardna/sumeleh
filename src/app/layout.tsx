@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
+import { InitialPreloader } from '@/components/initial-preloader';
+import { PageTransitionProvider } from '@/components/page-transition-provider';
 
 const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
@@ -23,7 +25,10 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <InitialPreloader />
+          <PageTransitionProvider>{children}</PageTransitionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

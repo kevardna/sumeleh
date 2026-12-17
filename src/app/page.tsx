@@ -1,5 +1,16 @@
 import Link from 'next/link';
-import { ShieldCheck, HeartHandshake, BookOpen, Briefcase } from 'lucide-react';
+import {
+  ShieldCheck,
+  HeartHandshake,
+  BookOpen,
+  Briefcase,
+  Moon,
+  Monitor,
+  Smile,
+  ListChecks,
+  ArrowRight,
+  BookMarked,
+} from 'lucide-react';
 import { SumelehBrand } from '@/components/sumeleh-brand';
 import { ThemeToggleButton } from '@/components/theme-provider';
 import { DisclaimerFooter } from '@/components/disclaimer-footer';
@@ -67,36 +78,76 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Ilustrasi Lampu Sumeleh */}
-            <div className="ios-card p-8">
-              <div className="flex flex-col items-center text-center">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-                  Tanda Kondisimu
-                </p>
-                <h2 className="mt-1 font-heading text-2xl font-bold">
-                  Lampu Sumeleh
-                </h2>
-
-                <div className="my-7 flex items-center justify-center gap-5">
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="h-16 w-16 rounded-full bg-[#3F8F6B] shadow-[0_0_28px_rgba(63,143,107,0.45)] ring-4 ring-[#3F8F6B]/20" />
-                    <span className="text-xs font-semibold text-[#3F8F6B]">Hijau: Aman</span>
-                  </div>
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="h-20 w-20 rounded-full bg-[#D9A31C] shadow-[0_0_32px_rgba(217,163,28,0.45)] ring-4 ring-[#D9A31C]/20" />
-                    <span className="text-xs font-semibold text-[#D9A31C]">Kuning: Mulai Capek</span>
-                  </div>
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="h-16 w-16 rounded-full bg-[#C4503C] shadow-[0_0_28px_rgba(196,80,60,0.45)] ring-4 ring-[#C4503C]/20" />
-                    <span className="text-xs font-semibold text-[#C4503C]">Merah: Perlu Istirahat</span>
-                  </div>
+            {/* Ringkasan Ritme Harian (Pengganti Tanda Kondisimu) */}
+            <div className="ios-card p-7 sm:p-8">
+              <div className="flex items-center justify-between gap-3 border-b border-[var(--border-soft)]/70 pb-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+                    Cek Kondisi · 10 Detik
+                  </p>
+                  <h2 className="mt-1 font-heading text-xl font-bold sm:text-2xl">
+                    4 Sinyal Keseimbangan Harian
+                  </h2>
                 </div>
-
-                <p className="max-w-sm text-sm text-[var(--text-muted)]">
-                  Cukup isi perasaan, jam tidur, lama main HP, dan banyaknya tugas/kerjaan—lampu
-                  otomatis berubah warna biar kamu tahu kapan harus berhenti sejenak.
-                </p>
+                <span className="rounded-full bg-[#3F8F6B]/15 px-3 py-1 text-xs font-semibold text-[#3F8F6B]">
+                  Transparan
+                </span>
               </div>
+
+              <div className="my-6 grid gap-3 sm:grid-cols-2">
+                {[
+                  {
+                    icon: Smile,
+                    label: 'Suasana Hati',
+                    value: 'Skala 1 – 5',
+                    note: 'Bobot 25%',
+                  },
+                  {
+                    icon: Moon,
+                    label: 'Jam Tidur',
+                    value: 'Target 7–8 jam',
+                    note: 'Bobot 25%',
+                  },
+                  {
+                    icon: ListChecks,
+                    label: 'Beban Tugas / Rapat',
+                    value: 'Sesuai mode',
+                    note: 'Bobot 40%',
+                  },
+                  {
+                    icon: Monitor,
+                    label: 'Layar di Luar Kerja',
+                    value: 'Acuan ≤ 3 jam',
+                    note: 'Bobot 10%',
+                  },
+                ].map((metric) => {
+                  const Icon = metric.icon;
+                  return (
+                    <div
+                      key={metric.label}
+                      className="rounded-2xl border border-[var(--border-soft)]/80 bg-[var(--bg-subtle)]/45 p-3.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent-indigo)]/10 text-[var(--accent-indigo)]">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                          {metric.note}
+                        </span>
+                      </div>
+                      <p className="mt-2.5 text-sm font-semibold text-[var(--text-primary)]">
+                        {metric.label}
+                      </p>
+                      <p className="text-xs text-[var(--text-muted)]">{metric.value}</p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                Semua skor dihitung dengan rumus terbuka tanpa AI diagnosis—membantumu
+                membaca kapan ritme masih seimbang dan kapan perlu jeda sejenak.
+              </p>
             </div>
           </div>
         </section>
@@ -200,6 +251,37 @@ export default function LandingPage() {
               Evaluasi berkala memakai kuesioner psikologi standar <strong>PSS-10</strong>,
               indikator tidur mengacu anjuran <strong>7–8 jam Kemenkes/WHO</strong>, dan
               rujukan terhubung ke konselor serta <strong>Healthline Kemenkes 119 ext. 8</strong>.
+            </div>
+          </div>
+        </section>
+
+        {/* Last Section: Guide Book */}
+        <section className="border-t border-[var(--border-soft)] bg-[var(--bg-surface)]/50 py-14">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="ios-card flex flex-col items-start justify-between gap-6 p-7 sm:flex-row sm:items-center sm:p-10">
+              <div className="max-w-2xl space-y-3">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-subtle)]/70 px-3 py-1 text-xs font-semibold text-[var(--accent-indigo)]">
+                  <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Panduan Lengkap Pengguna</span>
+                </div>
+                <h2 className="font-heading text-2xl font-bold sm:text-3xl">
+                  Guide Book Sumeleh
+                </h2>
+                <p className="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+                  Pelajari seluruh fitur Sumeleh dalam satu halaman: mulai dari Mode Sinau &amp;
+                  Mode Makarya, Cek Kondisi 10 Detik, mini-game Tata Beban, evaluasi PSS-10,
+                  latihan Tenangkan Diri, Rencana Pulih 3 Hari, hingga kontrol privasi &amp; akses
+                  layanan bantuan.
+                </p>
+              </div>
+
+              <Link
+                href="/guide-book"
+                className="touch-target inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--accent-indigo)] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--accent-indigo-hover)] active:scale-[0.98] sm:text-base"
+              >
+                <span>Buka Guide Book</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
