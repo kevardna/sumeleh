@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { CheckSubTabs } from '@/components/ios-subtabs';
 import {
   analyzeTataBebanSession,
   buildTataBebanDeck,
@@ -159,9 +160,10 @@ export default function TataBebanPage() {
 
   return (
     <div className="space-y-6">
+      <CheckSubTabs />
       <div>
         <h1 className="font-heading text-2xl font-bold sm:text-3xl">
-          Tata Beban
+          Main Pilah Tugas
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
           Permainan pilah kartu 30 detik untuk membaca ritme fokus &amp; beban

@@ -147,13 +147,16 @@ export default function OnboardingPage() {
       </header>
 
       <main className="flex flex-1 items-center justify-center px-4 py-8">
-        <div className="w-full max-w-xl rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-6 shadow-sm sm:p-8">
-          <h1 className="font-heading text-2xl font-bold">
-            Siapkan ruang Sumeleh-mu
+        <div className="ios-card w-full max-w-xl p-6 sm:p-8">
+          <span className="inline-block rounded-full bg-[var(--accent-indigo)]/10 px-3 py-1 text-xs font-semibold text-[var(--accent-indigo)]">
+            Langkah terakhir sebelum mulai
+          </span>
+          <h1 className="mt-2 font-heading text-2xl font-bold">
+            Yuk atur dulu biar pas sama kegiatanmu
           </h1>
           <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-            Atur mode, hubungkan ke institusi jika ada, dan pahami bagaimana kami
-            menjaga privasimu.
+            Cuma perlu 3 langkah singkat di bawah ini, setelah itu kamu langsung masuk
+            ke beranda Sumeleh.
           </p>
 
           {errorMsg && (

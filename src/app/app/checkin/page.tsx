@@ -1,12 +1,12 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Gamepad2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { calculateSumelehScore } from '@/lib/sumeleh-score';
 import { LampuSumeleh } from '@/components/lampu-sumeleh';
+import { FeatureHint } from '@/components/quick-guide-card';
+import { CheckSubTabs } from '@/components/ios-subtabs';
 import type { UserMode } from '@/types/database';
 
 const MOODS = [
@@ -114,24 +114,18 @@ function CheckinForm() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="font-heading text-2xl font-bold sm:text-3xl">
-            Cek Rasa 10 Detik
-          </h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
-            Tidak ada jawaban benar atau salah—cukup jujur pada kondisimu hari ini.
-          </p>
-        </div>
-
-        <Link
-          href="/app/main"
-          className="touch-target inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--accent-indigo)] transition hover:bg-[var(--bg-subtle)]"
-        >
-          <Gamepad2 className="h-4 w-4" aria-hidden="true" />
-          <span>Main Tata Beban 30d</span>
-        </Link>
+      <CheckSubTabs />
+      <div>
+        <h1 className="font-heading text-2xl font-bold sm:text-3xl">
+          Cek Kondisi Hari Ini
+        </h1>
+        <p className="mt-1 text-sm text-[var(--text-muted)]">
+          Cukup jawab 4 hal simpel di bawah ini (sekitar 10 detik) untuk melihat
+          warna Lampu Sumeleh-mu.
+        </p>
       </div>
+
+      <FeatureHint text="Cukup pilih emoji suasana hati, geser jam tidur & layar, lalu isi beban minggu ini. Skor Lampu Sumeleh akan langsung muncul di sebelah kanan sebelum Anda menyimpannya." />
 
       {fromGame && (
         <div

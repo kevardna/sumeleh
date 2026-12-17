@@ -3,6 +3,7 @@
 import { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { Loader2, CheckCircle2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { SumelehBrand } from '@/components/sumeleh-brand';
 import { ThemeToggleButton } from '@/components/theme-provider';
@@ -16,6 +17,8 @@ function MasukForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(
     errorParam === 'nonaktif'
       ? 'Akun Anda sedang dinonaktifkan oleh admin institusi. Silakan hubungi pengelola.'
@@ -25,6 +28,7 @@ function MasukForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErrorMsg(null);
+    setSuccessMsg(null);
     setLoading(true);
 
     try {
@@ -54,18 +58,22 @@ function MasukForm() {
           return;
         }
 
-        if (profile?.role === 'admin') {
-          router.push('/admin');
-        } else if (!profile?.consent_at) {
-          router.push('/onboarding');
-        } else {
-          router.push('/app');
-        }
+        const targetPath =
+          profile?.role === 'admin'
+            ? '/admin'
+            : !profile?.consent_at
+            ? '/onboarding'
+            : '/app';
+
+        setRedirecting(true);
+        setSuccessMsg('Login berhasil! Sedang mengalihkan ke dashboard Anda...');
+        router.push(targetPath);
         router.refresh();
+        return;
       }
+      setLoading(false);
     } catch {
       setErrorMsg('Terjadi kendala saat masuk. Pastikan koneksi dan konfigurasi Supabase aktif.');
-    } finally {
       setLoading(false);
     }
   }
@@ -85,6 +93,17 @@ function MasukForm() {
           className="mb-4 rounded-xl border border-[#C4503C]/40 bg-[#C4503C]/10 p-3 text-sm text-[#9E3928] dark:text-[#F28B79]"
         >
           {errorMsg}
+        </div>
+      )}
+
+      {successMsg && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mb-4 flex items-center gap-2.5 rounded-xl border border-[#3F8F6B]/40 bg-[#3F8F6B]/12 p-3 text-sm font-medium text-[#2D6E51] dark:text-[#6EE0AA]"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{successMsg}</span>
         </div>
       )}
 
@@ -123,10 +142,19 @@ function MasukForm() {
 
         <button
           type="submit"
-          disabled={loading}
-          className="touch-target w-full rounded-xl bg-[var(--accent-indigo)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-indigo-hover)] disabled:opacity-60"
+          disabled={loading || redirecting}
+          className="touch-target inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-indigo)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-indigo-hover)] disabled:opacity-70"
         >
-          {loading ? 'Memproses...' : 'Masuk'}
+          {(loading || redirecting) && (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          )}
+          <span>
+            {redirecting
+              ? 'Login berhasil, mengalihkan...'
+              : loading
+              ? 'Memeriksa akun...'
+              : 'Masuk'}
+          </span>
         </button>
       </form>
 

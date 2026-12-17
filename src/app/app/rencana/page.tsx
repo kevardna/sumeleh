@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, Circle, RefreshCw } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { getDefaultRecoverySteps } from '@/lib/recovery-templates';
+import { FeatureHint } from '@/components/quick-guide-card';
+import { CalmSubTabs } from '@/components/ios-subtabs';
 import type {
   ContentItem,
   RecoveryPlan,
@@ -162,13 +164,14 @@ export default function RencanaPulihPage() {
 
   return (
     <div className="space-y-6">
+      <CalmSubTabs />
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h1 className="font-heading text-2xl font-bold sm:text-3xl">
-            Rencana Pulih 3 Hari
+            Langkah Istirahat 3 Hari
           </h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
-            Langkah kecil yang disesuaikan dengan Lampu Sumeleh ({currentLevel})
+            Saran kegiatan ringan selama 3 hari sesuai warna lampumu ({currentLevel})
             dan {mode === 'sinau' ? 'Mode Sinau' : 'Mode Makarya'}.
           </p>
         </div>
@@ -183,6 +186,8 @@ export default function RencanaPulihPage() {
           <span>Perbarui Rencana</span>
         </button>
       </div>
+
+      <FeatureHint text="Klik kartu langkah di bawah untuk mencentangnya sebagai selesai. Jika warna Lampu Sumeleh berubah setelah check-in baru, tekan 'Perbarui Rencana' agar saran menyesuaikan kondisimu." />
 
       {plan ? (
         <div className="space-y-4">

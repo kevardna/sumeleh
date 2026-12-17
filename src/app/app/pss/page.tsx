@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { calculatePss10Score } from '@/lib/sumeleh-score';
 import { PSS10_OPTIONS, PSS10_QUESTIONS } from '@/lib/recovery-templates';
+import { FeatureHint } from '@/components/quick-guide-card';
+import { CheckSubTabs } from '@/components/ios-subtabs';
 import type { PssResult } from '@/types/database';
 
 export default function PssPage() {
@@ -77,15 +79,21 @@ export default function PssPage() {
 
   return (
     <div className="space-y-6">
+      <CheckSubTabs />
       <div>
         <h1 className="font-heading text-2xl font-bold sm:text-3xl">
-          Kuesioner PSS-10 Berkala
+          Cek Tingkat Stres (2 Mingguan)
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
-          Perceived Stress Scale (10 pertanyaan) disarankan diisi setiap 2 minggu
-          untuk melihat gambaran stres yang dirasakan.
+          Jawab 10 pertanyaan singkat tentang perasaanmu dalam 2 minggu terakhir
+          (menggunakan standar kuesioner PSS-10).
         </p>
       </div>
+
+      <FeatureHint
+        title="Tentang PSS-10"
+        text="PSS-10 (Perceived Stress Scale) adalah kuesioner standar psikologi 10 pertanyaan yang diisi tiap 2 minggu. Pilih jawaban sesuai perasaanmu dalam 2 minggu terakhir—ini pemantauan mandiri, bukan diagnosis medis."
+      />
 
       {daysSinceLast !== null && daysSinceLast < 14 && (
         <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-muted)]">

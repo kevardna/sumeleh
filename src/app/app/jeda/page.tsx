@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { Eye, Pause, Play, RotateCcw } from 'lucide-react';
+import { FeatureHint } from '@/components/quick-guide-card';
+import { CalmSubTabs } from '@/components/ios-subtabs';
 
 type BreathingMode = '4-7-8' | 'box';
 
@@ -76,15 +78,18 @@ export default function JedaCerdasPage() {
 
   return (
     <div className="space-y-6">
+      <CalmSubTabs />
       <div>
         <h1 className="font-heading text-2xl font-bold sm:text-3xl">
-          Jeda Cerdas
+          Istirahat Sebentar
         </h1>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
-          Ambil jeda 1–2 menit untuk menenangkan sistem saraf dan mengistirahatkan
-          mata.
+          Lagi penat atau mata lelah? Luangkan 1–2 menit untuk latihan tarik napas
+          atau istirahatkan matamu di sini.
         </p>
       </div>
+
+      <FeatureHint text="Gunakan Latihan Napas saat pikiran mulai penuh (ikuti hitungan lingkaran selama 1–2 menit), dan aktifkan Timer 20-20-20 saat belajar/bekerja di depan laptop agar mata tidak cepat lelah." />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Latihan Napas */}
